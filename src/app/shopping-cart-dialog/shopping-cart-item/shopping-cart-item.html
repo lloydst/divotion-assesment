@@ -1,0 +1,39 @@
+<article class="cart-item">
+  <img [src]="item().product.imageUrl" [alt]="item().product.name" />
+
+  <div class="item-info">
+    <h3>{{ item().product.name }}</h3>
+    <p>{{ item().product.price | currency }}</p>
+
+    <div class="quantity-controls">
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Remove one item"
+        (click)="removeOne(item().product.id)"
+      >
+        <mat-icon>remove</mat-icon>
+      </button>
+
+      <span>{{ item().quantity }}</span>
+
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Add one item"
+        (click)="addItem(item().product)"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <button
+    mat-icon-button
+    type="button"
+    aria-label="Remove item from cart"
+    (click)="removeAll(item().product.id)"
+  >
+    <mat-icon>delete</mat-icon>
+  </button>
+</article>

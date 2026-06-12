@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span>Product Details</span>
+
+  <span class="spacer"></span>
+
+  <button
+    mat-icon-button
+    aria-label="ShoppingCart"
+    [matBadge]="itemsInShoppingCart$ | async"
+    (click)="openShoppingCartDialog()"
+  >
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>

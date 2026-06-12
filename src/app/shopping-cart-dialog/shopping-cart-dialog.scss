@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+
+.spacer {
+  flex: 1 1 auto;
+}
+.mat-mdc-dialog-title {
+  display: flex;
+}
+
+mat-dialog-content {
+  max-height: calc(100vh - 50px);
+}
+
+.shopping-cart {
+  display: flex;
+  flex-direction: column;
+  height: 100%; // or 100vh, depending on parent
+  overflow: hidden;
+}
+
+.cart-header,
+.cart-footer {
+  flex: 0 0 auto;
+  background: white;
+  z-index: 1;
+}
+
+.cart-items {
+  flex: 1 1 auto;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  min-height: 0; // important in flex layouts
+  min-width: 0;
+}

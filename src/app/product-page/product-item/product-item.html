@@ -1,0 +1,36 @@
+<mat-card class="product-card">
+  <img mat-card-image [src]="product().imageUrl" [alt]="product().name" />
+
+  <mat-card-content>
+    <h3>{{ product().name }}</h3>
+
+    <p class="description">
+      {{ product().description }}
+    </p>
+
+    <div class="rating">
+      <mat-icon>star</mat-icon>
+      <span>{{ product().rating }}</span>
+      <span class="reviews"> ({{ product().reviews }} reviews) </span>
+    </div>
+
+    <div class="price">
+      {{ product().price | currency }}
+    </div>
+
+    <div class="purchase-row">
+      <div class="stock" [class.out-of-stock]="!product().inStock">
+        {{ product().inStock ? 'In Stock' : 'Out of Stock' }}
+      </div>
+
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="!product().inStock"
+        (click)="addToCart(product())"
+      >
+        Add to Cart
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
